@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "edge-to-edge",
+      "id": "edge",
+      "lean_fragment": "∃ r ∈ seeds, linked r s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unit right isosceles",
+      "id": "overlap",
+      "lean_fragment": "Set.InjOn east ↑s ∧ Set.InjOn north ↑s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "polyabolos",
+      "id": "translation",
+      "lean_fragment": "anchor (region s) = anchor (region t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "polyabolos",
+      "id": "rotation",
+      "lean_fragment": "one s = one t ↔ congruentByTurn",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "polyabolos",
+      "id": "mirror",
+      "lean_fragment": "free s = free t ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "polyabolos",
+      "id": "odd",
+      "lean_fragment": "(totals k).1 = 4 * (totals k).2.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5346ebfcf9b45e3c8a4ac65c0631eb7c09c68cb3",
+  "reading": {
+    "en": {
+      "contribution": "The region code removes duplicate tilings of the same shape and detects when rotation orbits must have four members.",
+      "credit": "TOPP asks about polyabolos. The region convention follows the OEIS counts. Jakub Mráček records the odd-order identity in A353978.",
+      "motivation": "Even three pieces can admit different internal tilings of the same free shape.",
+      "statement": "Start from the four half squares at the origin. Add a full-edge neighbor $k$ times and discard overlaps. Prove this generates exactly the admissible tilings having a tile in the root square. Record the occupied quarter squares, translate each occupied square in turn to the origin, and take the sets of these records under each allowed symmetry group. Prove that equality of codes is equivalent to congruence under the corresponding rule. For odd $n$ prove $T_n=4R_n$.",
+      "title": "Counting polyabolos by the region they cover"
+    },
+    "zh": {
+      "contribution": "区域编码合并同一图形的不同拼法，并判定何时旋转轨道必有四个成员。",
+      "credit": "TOPP 提到直角等腰三角片问题。按区域计数沿用 OEIS 的约定，奇数阶关系见 Jakub Mráček 在 A353978 的记录。",
+      "motivation": "三片就可能以不同内部拼法给出同一个自由图形。",
+      "statement": "从原点方格内四种半格出发，连续 $k$ 次加入共整边的邻片，再剔除重叠。证明恰好生成在起点方格有三角片的全部合格拼法。记录所占四分之一格，依次把每个占用方格移至原点，再按每种允许的对称群收集这些记录。证明编码相同当且仅当按相应规则等价。对奇数 $n$ 证明 $T_n=4R_n$。",
+      "title": "按覆盖区域计算直角等腰三角片图形"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-062448-BBAD-PolyaboloRegionCountsAndOddOrderRotationOrbits",
+  "review_scope": {
+    "boundary_cases": "At order one the counts are four, one and one. No factor four is asserted at even orders. Two halves of the same square may use either diagonal.",
+    "correspondence": {
+      "conclusion": "Start from the four half squares at the origin. Add a full-edge neighbor $k$ times and discard overlaps. Prove this generates exactly the admissible tilings having a tile in the root square. Record the occupied quarter squares, translate each occupied square in turn to the origin, and take the sets of these records under each allowed symmetry group. Prove that equality of codes is equivalent to congruence under the corresponding rule. For odd $n$ prove $T_n=4R_n$.",
+      "correspondence": "A pair of sets of occupied quarters specifies the region. Translating all occupied sites in turn to the root gives an exact translation code. Its sets of turns and reflected turns give the other two codes. For odd order a half turn would pair the east and west marks, contradicting their odd total. A quarter turn would imply a half turn.",
+      "definitions": "Both diagonals divide a square into four triangular quarters labeled by its sides. A tile uses one east or west quarter and one north or south quarter. A common quarter is precisely the obstruction to interior disjointness. Across the hypotenuse only the complementary tile fits. Each leg permits two choices in the adjacent square.",
+      "hypotheses": "Join $n=k+1$ nonoverlapping isosceles right triangles with unit legs along whole edges, with connected edge adjacency. Put the legs along the grid axes. Count the occupied region independently of internal diagonals. Use integer translations, then translations and quarter turns, then also reflections. Call the first two counts $T_n$ and $R_n$.",
+      "reviewer": "site-review-SXJop3yFPRMHRxG0EqesbgGpn43rn2pBINg_kim1GIE",
+      "scope": "The grid fixes the orientation of the legs as in the listed sequences. Repeated full-edge attachments preserve this grid. The parity statement concerns occupied regions, even when the tiling can change. The odd-order observation is a supplement to the TOPP question.",
+      "source_statement": "Start from the four half squares at the origin. Add a full-edge neighbor $k$ times and discard overlaps. Prove this generates exactly the admissible tilings having a tile in the root square. Record the occupied quarter squares, translate each occupied square in turn to the origin, and take the sets of these records under each allowed symmetry group. Prove that equality of codes is equivalent to congruence under the corresponding rule. For odd $n$ prove $T_n=4R_n$."
+    },
+    "dependencies": "Integer sites, two Boolean signs, finite unions, images and injectivity on finite sets.",
+    "domains": "Finite unions of unit-leg half squares on the square grid. Holes are permitted.",
+    "nonvacuity": "Successive triangles in a strip of split squares can be taken in edge-connected order for every size.",
+    "preparer": "site-publication-5346ebfcf9b45e3c8a4ac65c0631eb7c09c68cb3",
+    "reviewer": "site-review-SXJop3yFPRMHRxG0EqesbgGpn43rn2pBINg_kim1GIE",
+    "source_sha256": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109",
+    "target_digest": "2aaa6cf406bfe26cd5948fae7860b69ce8f44be84c4b7229b5c440edaeede615"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "The Open Problems Project editors"
+    ],
+    "locator": "Problem 37, Related Open Problems, polyabolos",
+    "path": "README.md",
+    "prior_credit": "TOPP asks about polyabolos. The region convention follows the OEIS counts. Jakub Mráček records the odd-order identity in A353978.",
+    "revision": "5346ebfcf9b45e3c8a4ac65c0631eb7c09c68cb3",
+    "sha256": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109"
+  },
+  "source_digest": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109",
+  "sources": {
+    "README.md": {
+      "sha256": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Union\nimport Mathlib.Data.Finset.Card\n\nabbrev Site := ℤ × ℤ\nabbrev Tile := Site × Bool × Bool\nabbrev Tiling := Finset Tile\nabbrev Marks := Finset (Site × Bool)\nabbrev Outline := Marks × Marks\ninstance markEq : DecidableEq Marks := inferInstance\ninstance outlineEq : DecidableEq Outline := inferInstance\nabbrev Fixed := Finset Outline\ninstance fixedEq : DecidableEq Fixed := inferInstance\n\ndef delta (u : Bool) : ℤ := if u then 1 else -1\n\ndef near (t : Tile) : Tiling :=\n  let ((x,y),a,b) := t\n  {((x,y),!a,!b), ((x+delta a,y),!a,true), ((x+delta a,y),!a,false),\n    ((x,y+delta b),true,!b), ((x,y+delta b),false,!b)}\n\ndef seeds : Tiling :=\n  {((0,0),false,false),((0,0),false,true),((0,0),true,false),((0,0),true,true)}\n\ndef linked (r : Tile) (s : Tiling) : Prop :=\n  r ∈ s ∧ ∀ u : Tiling, r ∈ u → (∃ z ∈ s, z ∉ u) →\n    ∃ x ∈ s, x ∈ u ∧ ∃ y ∈ s, y ∉ u ∧ y ∈ near x\n\ndef east (p : Tile) := (p.1,p.2.1)\ndef north (p : Tile) := (p.1,p.2.2)\ndef region (s : Tiling) : Outline := (s.image east,s.image north)\ndef fits (s : Tiling) : Prop :=\n  (region s).1.card = s.card ∧ (region s).2.card = s.card\n\ninstance (s : Tiling) : Decidable (fits s) := by unfold fits; infer_instance\n\ndef step (s : Tiling) : Finset Tiling :=\n  ((s.biUnion near).filter fun t => t ∉ s).image (fun t => insert t s)\n\ndef grow : ℕ → Finset Tiling\n  | 0 => seeds.image fun r => {r}\n  | k+1 => (grow k).biUnion step\n\ndef shapes (k : ℕ) := (grow k).filter fits\ndef atSite (p : Site) (s : Marks) : Marks :=\n  s.image fun q => ((q.1.1-p.1,q.1.2-p.2),q.2)\ndef anchor (s : Outline) : Fixed :=\n  (s.1.image Prod.fst).image fun p => (atSite p s.1,atSite p s.2)\n\ndef turn (p : Site) : Site := (-p.2,p.1)\ndef rotate (s : Outline) : Outline :=\n  (s.2.image fun p => (turn p.1,!p.2),s.1.image fun p => (turn p.1,p.2))\n\ndef reflect (s : Outline) : Outline :=\n  (s.1.image fun p => ((-p.1.1,p.1.2),!p.2),s.2.image fun p => ((-p.1.1,p.1.2),p.2))\n\ndef R (c : Fixed) := c.image rotate\ndef orbit (c : Fixed) : Finset Fixed := {c,R c,R (R c),R (R (R c))}\ndef one (s : Tiling) := orbit (anchor (region s))\ndef free (s : Tiling) := one s ∪ orbit (anchor (reflect (region s)))\ndef totals (k : ℕ) :=\n  (((shapes k).image (fun s => anchor (region s))).card,\n    ((shapes k).image one).card,((shapes k).image free).card)\n\ndef congruentByTurn (u v : Outline) : Prop :=\n  ∃ w ∈ ({u,rotate u,rotate (rotate u),rotate (rotate (rotate u))} : Finset Outline),\n    ∃ p, (atSite p w.1,atSite p w.2) = v\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (∀ s : Tiling, s ∈ shapes k ↔ s.card = k+1 ∧ (∃ r ∈ seeds, linked r s) ∧\n      Set.InjOn east ↑s ∧ Set.InjOn north ↑s) ∧\n    (∀ s ∈ shapes k, ∀ t ∈ shapes k, anchor (region s) = anchor (region t) ↔\n      ∃ p, (atSite p (region s).1,atSite p (region s).2) = region t) ∧\n    (∀ s ∈ shapes k, ∀ t ∈ shapes k,\n      (one s = one t ↔ congruentByTurn (region s) (region t)) ∧\n      (free s = free t ↔ congruentByTurn (region s) (region t) ∨\n        congruentByTurn (reflect (region s)) (region t))) ∧\n    ((k+1) % 2 = 1 → (totals k).1 = 4 * (totals k).2.1)",
+    "state": "preparing",
+    "target_digest": "2aaa6cf406bfe26cd5948fae7860b69ce8f44be84c4b7229b5c440edaeede615"
+  },
+  "target_id": "proposition"
+}
