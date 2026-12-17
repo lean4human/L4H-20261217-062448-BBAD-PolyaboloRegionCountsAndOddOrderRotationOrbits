@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-062448-BBAD-PolyaboloRegionCountsAndOddOrderRotationOrbits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2aaa6cf406bfe26cd5948fae7860b69ce8f44be84c4b7229b5c440edaeede615",
+      "source": {
+        "revision": "5346ebfcf9b45e3c8a4ac65c0631eb7c09c68cb3",
+        "path": "README.md",
+        "sha256": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109",
+        "authors": [
+          "The Open Problems Project editors"
+        ],
+        "locator": "Problem 37, Related Open Problems, polyabolos",
+        "prior_credit": "TOPP asks about polyabolos. The region convention follows the OEIS counts. Jakub Mráček records the odd-order identity in A353978."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start from the four half squares at the origin. Add a full-edge neighbor $k$ times and discard overlaps. Prove this generates exactly the admissible tilings having a tile in the root square. Record the occupied quarter squares, translate each occupied square in turn to the origin, and take the sets of these records under each allowed symmetry group. Prove that equality of codes is equivalent to congruence under the corresponding rule. For odd $n$ prove $T_n=4R_n$.",
+          "title": "Counting polyabolos by the region they cover",
+          "value": "The region code removes duplicate tilings of the same shape and detects when rotation orbits must have four members."
+        },
+        "zh": {
+          "statement": "从原点方格内四种半格出发，连续 $k$ 次加入共整边的邻片，再剔除重叠。证明恰好生成在起点方格有三角片的全部合格拼法。记录所占四分之一格，依次把每个占用方格移至原点，再按每种允许的对称群收集这些记录。证明编码相同当且仅当按相应规则等价。对奇数 $n$ 证明 $T_n=4R_n$。",
+          "title": "按覆盖区域计算直角等腰三角片图形",
+          "value": "区域编码合并同一图形的不同拼法，并判定何时旋转轨道必有四个成员。"
+        }
+      }
+    }
+  }
 }
