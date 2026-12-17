@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The opposite half in the same square is a valid adjacent tile.",
+      "clause": "edge",
+      "conclusion": "The rooted cut predicate requires reachability across complete tile edges.",
+      "definitions": "One opposite half shares the hypotenuse and two choices across each leg share that whole leg.",
+      "dependencies": "A spanning tree of a finite edge-connected tiling provides a permitted growth order.",
+      "hypotheses": "Legs have unit length along the axes. Only complete shared legs or a common diagonal define adjacency. The two quarter projections are separately injective.",
+      "nonvacuity": "One tile yields four translation types and one rotation class. Two complementary halves fill a square and admit either internal diagonal.",
+      "quantifiers": "Every natural step count fixes the order. The generation equivalence ranges over all tilings and the three code tests compare admissible outputs. The final implication has an odd order premise.",
+      "scope_and_credit": "The related section identifies the family. A353978 contains the cited November comment and an earlier formula entry for the parity relation. Neither supplies the complete placement and region algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent orientations within one square share one quarter whereas opposite orientations share none.",
+      "clause": "overlap",
+      "conclusion": "Separate injectivity prevents double coverage of either type of quarter.",
+      "definitions": "Each tile occupies one horizontal quarter and one vertical quarter in its square.",
+      "dependencies": "Equality of image cardinality with the source cardinality is equivalent to injectivity on the finite source.",
+      "hypotheses": "Legs have unit length along the axes. Only complete shared legs or a common diagonal define adjacency. The two quarter projections are separately injective.",
+      "nonvacuity": "One tile yields four translation types and one rotation class. Two complementary halves fill a square and admit either internal diagonal.",
+      "quantifiers": "Every natural step count fixes the order. The generation equivalence ranges over all tilings and the three code tests compare admissible outputs. The final implication has an odd order premise.",
+      "scope_and_credit": "The related section identifies the family. A353978 contains the cited November comment and an earlier formula entry for the parity relation. Neither supplies the complete placement and region algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Choosing either diagonal of a full square gives identical records.",
+      "clause": "translation",
+      "conclusion": "The set of all records with an occupied site moved to the origin characterizes translation.",
+      "definitions": "An outline records sets of quarters independently of the triangles that created them.",
+      "dependencies": "The horizontal marks visit every occupied site, so no possible choice of anchor is lost.",
+      "hypotheses": "Legs have unit length along the axes. Only complete shared legs or a common diagonal define adjacency. The two quarter projections are separately injective.",
+      "nonvacuity": "One tile yields four translation types and one rotation class. Two complementary halves fill a square and admit either internal diagonal.",
+      "quantifiers": "Every natural step count fixes the order. The generation equivalence ranges over all tilings and the three code tests compare admissible outputs. The final implication has an odd order premise.",
+      "scope_and_credit": "The related section identifies the family. A353978 contains the cited November comment and an earlier formula entry for the parity relation. Neither supplies the complete placement and region algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One triangle has a single rotation type for its four anchored orientations.",
+      "clause": "rotation",
+      "conclusion": "Orbit equality includes exactly the translations of four possible turns.",
+      "definitions": "A quarter turn maps a vertical mark to a horizontal mark of reversed sign and conversely preserves the other sign.",
+      "dependencies": "Rotating every anchored record rotates the whole set of possible anchor positions.",
+      "hypotheses": "Legs have unit length along the axes. Only complete shared legs or a common diagonal define adjacency. The two quarter projections are separately injective.",
+      "nonvacuity": "One tile yields four translation types and one rotation class. Two complementary halves fill a square and admit either internal diagonal.",
+      "quantifiers": "Every natural step count fixes the order. The generation equivalence ranges over all tilings and the three code tests compare admissible outputs. The final implication has an odd order premise.",
+      "scope_and_credit": "The related section identifies the family. A353978 contains the cited November comment and an earlier formula entry for the parity relation. Neither supplies the complete placement and region algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order three has four free and six one-sided codes in the small enumeration.",
+      "clause": "mirror",
+      "conclusion": "Taking the union with the reflected orbit gives the free region code.",
+      "definitions": "An axis reflection reverses the horizontal mark and its corresponding site coordinate.",
+      "dependencies": "The reflection and quarter turn generate all eight square symmetries used in the comparison.",
+      "hypotheses": "Legs have unit length along the axes. Only complete shared legs or a common diagonal define adjacency. The two quarter projections are separately injective.",
+      "nonvacuity": "One tile yields four translation types and one rotation class. Two complementary halves fill a square and admit either internal diagonal.",
+      "quantifiers": "Every natural step count fixes the order. The generation equivalence ranges over all tilings and the three code tests compare admissible outputs. The final implication has an odd order premise.",
+      "scope_and_credit": "The related section identifies the family. A353978 contains the cited November comment and an earlier formula entry for the parity relation. Neither supplies the complete placement and region algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two tiles the fixed count nine differs from four times the one-sided count four.",
+      "clause": "odd",
+      "conclusion": "At odd order every rotation orbit is required to have four members.",
+      "definitions": "The first coordinate counts translation codes and the second counts their rotation orbits.",
+      "dependencies": "Half-turn symmetry pairs noncentral half-filled squares. An invariant central square must be empty or full. Either case makes total order even.",
+      "hypotheses": "Legs have unit length along the axes. Only complete shared legs or a common diagonal define adjacency. The two quarter projections are separately injective.",
+      "nonvacuity": "One tile yields four translation types and one rotation class. Two complementary halves fill a square and admit either internal diagonal.",
+      "quantifiers": "Every natural step count fixes the order. The generation equivalence ranges over all tilings and the three code tests compare admissible outputs. The final implication has an odd order premise.",
+      "scope_and_credit": "The related section identifies the family. A353978 contains the cited November comment and an earlier formula entry for the parity relation. Neither supplies the complete placement and region algorithm.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "280aeae5f36497a9e8b438a974858519057f329015d6487ef365d90cf54518a7",
+  "repository": "lean4human/L4H-20261217-062448-BBAD-PolyaboloRegionCountsAndOddOrderRotationOrbits",
+  "reviewer_operation": "site-review-SXJop3yFPRMHRxG0EqesbgGpn43rn2pBINg_kim1GIE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Lean proposition covers all rooted tilings with exactly the prescribed number of pieces, the three equivalence tests for occupied regions and the odd-order identity. The orientation of an internal diagonal cannot change the code of a filled square.",
+  "source_digest": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109",
+  "target_id": "proposition"
+}

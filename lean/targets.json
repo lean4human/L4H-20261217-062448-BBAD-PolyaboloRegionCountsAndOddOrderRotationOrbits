@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2aaa6cf406bfe26cd5948fae7860b69ce8f44be84c4b7229b5c440edaeede615",
-      "source": {
-        "revision": "5346ebfcf9b45e3c8a4ac65c0631eb7c09c68cb3",
-        "path": "README.md",
-        "sha256": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109",
-        "authors": [
-          "The Open Problems Project editors"
-        ],
-        "locator": "Problem 37, Related Open Problems, polyabolos",
-        "prior_credit": "TOPP asks about polyabolos. The region convention follows the OEIS counts. Jakub Mráček records the odd-order identity in A353978."
-      },
       "reading": {
         "en": {
           "statement": "Start from the four half squares at the origin. Add a full-edge neighbor $k$ times and discard overlaps. Prove this generates exactly the admissible tilings having a tile in the root square. Record the occupied quarter squares, translate each occupied square in turn to the origin, and take the sets of these records under each allowed symmetry group. Prove that equality of codes is equivalent to congruence under the corresponding rule. For odd $n$ prove $T_n=4R_n$.",
@@ -35,7 +23,43 @@
           "title": "按覆盖区域计算直角等腰三角片图形",
           "value": "区域编码合并同一图形的不同拼法，并判定何时旋转轨道必有四个成员。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At order one the counts are four, one and one. No factor four is asserted at even orders. Two halves of the same square may use either diagonal.",
+        "correspondence": {
+          "conclusion": "Start from the four half squares at the origin. Add a full-edge neighbor $k$ times and discard overlaps. Prove this generates exactly the admissible tilings having a tile in the root square. Record the occupied quarter squares, translate each occupied square in turn to the origin, and take the sets of these records under each allowed symmetry group. Prove that equality of codes is equivalent to congruence under the corresponding rule. For odd $n$ prove $T_n=4R_n$.",
+          "correspondence": "A pair of sets of occupied quarters specifies the region. Translating all occupied sites in turn to the root gives an exact translation code. Its sets of turns and reflected turns give the other two codes. For odd order a half turn would pair the east and west marks, contradicting their odd total. A quarter turn would imply a half turn.",
+          "definitions": "Both diagonals divide a square into four triangular quarters labeled by its sides. A tile uses one east or west quarter and one north or south quarter. A common quarter is precisely the obstruction to interior disjointness. Across the hypotenuse only the complementary tile fits. Each leg permits two choices in the adjacent square.",
+          "hypotheses": "Join $n=k+1$ nonoverlapping isosceles right triangles with unit legs along whole edges, with connected edge adjacency. Put the legs along the grid axes. Count the occupied region independently of internal diagonals. Use integer translations, then translations and quarter turns, then also reflections. Call the first two counts $T_n$ and $R_n$.",
+          "reviewer": "site-review-SXJop3yFPRMHRxG0EqesbgGpn43rn2pBINg_kim1GIE",
+          "scope": "The grid fixes the orientation of the legs as in the listed sequences. Repeated full-edge attachments preserve this grid. The parity statement concerns occupied regions, even when the tiling can change. The odd-order observation is a supplement to the TOPP question.",
+          "source_statement": "Start from the four half squares at the origin. Add a full-edge neighbor $k$ times and discard overlaps. Prove this generates exactly the admissible tilings having a tile in the root square. Record the occupied quarter squares, translate each occupied square in turn to the origin, and take the sets of these records under each allowed symmetry group. Prove that equality of codes is equivalent to congruence under the corresponding rule. For odd $n$ prove $T_n=4R_n$."
+        },
+        "dependencies": "Integer sites, two Boolean signs, finite unions, images and injectivity on finite sets.",
+        "domains": "Finite unions of unit-leg half squares on the square grid. Holes are permitted.",
+        "evidence": {
+          "audit_sha256": "3d6f430e6a96718470da77bee02c4666c3caf360f13855794d82b23eb202bb6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "280aeae5f36497a9e8b438a974858519057f329015d6487ef365d90cf54518a7"
+        },
+        "nonvacuity": "Successive triangles in a strip of split squares can be taken in edge-connected order for every size.",
+        "preparer": "site-publication-5346ebfcf9b45e3c8a4ac65c0631eb7c09c68cb3",
+        "reviewer": "site-review-SXJop3yFPRMHRxG0EqesbgGpn43rn2pBINg_kim1GIE",
+        "source_sha256": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109",
+        "target_digest": "2aaa6cf406bfe26cd5948fae7860b69ce8f44be84c4b7229b5c440edaeede615"
+      },
+      "source": {
+        "authors": [
+          "The Open Problems Project editors"
+        ],
+        "locator": "Problem 37, Related Open Problems, polyabolos",
+        "path": "README.md",
+        "prior_credit": "TOPP asks about polyabolos. The region convention follows the OEIS counts. Jakub Mráček records the odd-order identity in A353978.",
+        "revision": "5346ebfcf9b45e3c8a4ac65c0631eb7c09c68cb3",
+        "sha256": "2820c481080af8c67309a32376d258b5d9c82339787873483416815fe4609109"
+      },
+      "state": "ready",
+      "target_digest": "2aaa6cf406bfe26cd5948fae7860b69ce8f44be84c4b7229b5c440edaeede615"
     }
   }
 }
